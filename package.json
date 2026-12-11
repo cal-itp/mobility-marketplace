@@ -12,7 +12,7 @@
     "@shopify/prettier-plugin-liquid": "^1.11.6",
     "markdown-it": "^14.3.3",
     "netlify-cli": "^27.20.1",
-    "prettier": "^3.10.1"
+    "prettier": "^3.10.2"
   },
   "scripts": {
     "build": "npx @11ty/eleventy",
