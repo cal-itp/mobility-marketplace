@@ -36,6 +36,7 @@ description: Get in touch and request support for Cal-ITP products
     {% endfor %}
   </ul>
 </div>
+
 {% assign quote_color_scheme = 'cyan-light' %}
 {% assign quote_content = 'I am so glad to have engaged with Cal-ITP, as it opened a lot of doors for our agency to implement new technologies with their support and guidance.' %}
 {% assign quote_source_name = 'Brody Wilbourn' %}
@@ -46,37 +47,97 @@ description: Get in touch and request support for Cal-ITP products
   source_name: quote_source_name,
   source_title: quote_source_title
 %}
+
 <div class="container my-5">
   <h2 id="contact">Contact us</h2>
   <div class="contact-form-wrapper col-lg-8 mx-auto">
-    <script src="https://js.hsforms.net/forms/embed/v2.js"></script>
-    <script>
-      hbspt.forms.create({
-        portalId: '5519226',
-        formId: 'bc98c500-50cf-4793-ad1b-1ea6f58eeb11',
-        region: 'na1',
-      });
+    <form
+      method="post"
+      action="TKTKTK"
+    >
+      <input type="hidden" name="orgid" value="TKTKTK">
+      <input type="hidden" name="retURL" value="https://www.camobilitymarketplace.org/get-support/#confirmation-message">
 
-      // Fix bug in HubSpot form markup
-      function waitForElement(selector) {
-        return new Promise((resolve) => {
-          const observer = new MutationObserver((mutations, observer) => {
-            const element = document.querySelector(selector);
-            if (element) {
-              observer.disconnect();
-              resolve(element);
-            }
-          });
-          observer.observe(document.body, {
-            childList: true,
-            subtree: true,
-          });
-        });
-      }
-      waitForElement('.hs_contact_type .inputs-list').then((element) => {
-        element.removeAttribute('role');
-      });
-    </script>
+      <!-- ---------------------------------------------------------------------- -->
+      <!-- NOTE: These fields are optional debugging elements. Please uncomment -->
+      <!-- these lines if you wish to test in debug mode. -->
+      <input type="hidden" name="debug" value="1">
+      <input type="hidden" name="debugEmail" value="scranfill@compiler.la">
+      <!-- ---------------------------------------------------------------------- -->
+
+      <label for="name">Name:</label>
+      <input type="text" name="name" id="name" maxlength="80">
+
+      <label for="email">Email:</label>
+      <input type="email" name="email" id="email" maxlength="80">
+
+      <fieldset>
+        <legend>I am a:</legend>
+        <div class="options">
+          <label for="00Nep000003C049_transit-provider">
+            <input
+              type="radio"
+              name="00Nep000003C049"
+              id="00Nep000003C049_transit-provider"
+              value="Transit provider"
+            >
+            <span>Transit provider</span>
+          </label>
+          <label for="00Nep000003C049_vendor">
+            <input
+              type="radio"
+              name="00Nep000003C049"
+              id="00Nep000003C049_vendor"
+              value="Vendor"
+            >
+            <span>Vendor</span>
+          </label>
+          <label for="00Nep000003C049_rider">
+            <input
+              type="radio"
+              name="00Nep000003C049"
+              id="00Nep000003C049_rider"
+              value="Rider"
+            >
+            <span>Rider</span>
+          </label>
+          <label for="00Nep000003C049_other">
+            <input
+              type="radio"
+              name="00Nep000003C049"
+              id="00Nep000003C049_other"
+              value="Other"
+            >
+            <span>Other</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <label for="description">Your message: <i>– Optional</i></label>
+      <textarea name="description" placeholder="Share details about your request…"></textarea>
+
+      <label for="00Nep000003C07N" class="checkbox">
+        <input id="00Nep000003C07N" name="00Nep000003C07N" type="checkbox" value="1">
+        <span>Send me email updates from Cal-ITP Mobility Marketplace.</span>
+      </label>
+
+      <input type="hidden" name="external" id="external" value="1">
+
+      <input type="submit" name="submit" value="Submit">
+    </form>
   </div>
+
+  <div id="confirmation-message" class="d-none col-lg-8">
+    Thanks for contacting Cal-ITP.<br>
+    Your message has been successfully submitted.
+  </div>
+
   <div class="spacer-5"></div>
 </div>
+
+<script>
+  if (location.hash === '#confirmation-message') {
+    document.querySelector('.contact-form-wrapper').classList.add('d-none');
+    document.querySelector('#confirmation-message').classList.remove('d-none');
+  }
+</script>
